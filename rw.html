@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Teddy 💖 Wayne</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 32px;
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      max-width: 420px;
+      width: 100%;
+      animation: fadeIn 0.8s ease;
+    }
+
+    h1, h2 { color: #ff4d6d; }
+
+    p {
+      color: #555;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 20px;
+      margin: 18px auto;
+      display: block;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+
+    button {
+      margin: 14px;
+      padding: 12px 26px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background: #e0e0e0;
+      position: relative;
+    }
+
+    button:hover { transform: scale(1.1); }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 22px;
+      animation: floatUp linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    .sketch {
+      filter: grayscale(30%) contrast(130%) brightness(105%) saturate(110%);
+      border: 4px solid #ffb3c1;
+      background: #fff0f3;
+      animation: pulse 2.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse {
+      to { transform: scale(1.03); }
+    }
+
+    .love-note {
+      background: #fff0f3;
+      border-left: 5px solid #ff4d6d;
+      padding: 14px;
+      border-radius: 12px;
+      margin-top: 16px;
+      font-size: 16px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+<audio id="mysong" loop>
+  <source src="mysong.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+  <h1>Hey Teddy 💕</h1>
+  <p>Somehow, loving you feels easy.</p>
+
+  <img src="image.mp3.jpeg" alt="Us">
+
+  <h2>Will you be my Valentine? 💘</h2>
+
+  <button id="yesBtn">YES 😍</button>
+  <button id="noBtn">No 🙈</button>
+</div>
+
+<script>
+  // Floating hearts
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = "💖";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }, 500);
+
+  // Runaway NO
+  document.getElementById("noBtn").addEventListener("mouseover", () => {
+    const b = document.getElementById("noBtn");
+    b.style.left = Math.random() * 70 + "vw";
+    b.style.top = Math.random() * 70 + "vh";
+  });
+
+  // YES CLICK (THIS WILL WORK)
+  document.getElementById("yesBtn").addEventListener("click", () => {
+    document.getElementById("mysong").play();
+
+    document.body.innerHTML = `
+      <div class="card">
+        <h1>I LOVE YOU 🥹💖</h1>
+
+        <img src="image.mp3.jpeg" class="sketch" alt="Teddy">
+
+        <p>
+          Choosing you feels natural.<br>
+          Being with you feels like home.
+        </p>
+
+        <div class="love-note">
+          I love you intentionally —<br>
+          not loudly, not for show,<br>
+          but because my heart chose you 💕
+        </div>
+
+        <p style="margin-top:18px;">Forever your Valentine 💘<br>— Wayne</p>
+      </div>
+    `;
+  });
+</script>
+
+</body>
+</html>
